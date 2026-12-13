@@ -19,6 +19,7 @@ DEMO_Q = "Find documents showing year-over-year net income trends with supportin
 os.makedirs("results", exist_ok=True)
 
 corpus, queries = load_all()
+# Keep page and query identifiers aligned with the embedding matrix row/column order.
 pids = [d["pid"] for d in corpus]
 qids = [q["qid"] for q in queries]
 qtexts = [q["query"] for q in queries]
@@ -61,6 +62,7 @@ topk = lambda s, k=100: np.argsort(-s)[:k]
 
 
 def run_of(S, ids):
+    """Convert a query-by-page score matrix into the pid-ranked format used by evaluate."""
     return {qid: [pids[j] for j in topk(S[i])] for i, qid in enumerate(ids)}
 
 
@@ -72,6 +74,7 @@ Q_txt = _norm(dense.encode_queries(qtexts))
 res = {"Text only (bge, MaxP)": evaluate(run_of(S_text, qids), qrels),
        "Image only (CLIP)": evaluate(run_of(S_img, qids), qrels)}
 res["Early fusion baseline: text only, page-mean vector (w_text=1.0)"] = evaluate(run_of(Q_txt @ dense.page_vecs.T, qids), qrels)
+# Late fusion combines normalized modality rankings; early fusion combines weighted vectors.
 for w in (0.5, 0.7, 0.8, 0.9):
     res[f"Late fusion minmax (w_text={w})"] = evaluate(run_of(w * mm(S_text) + (1 - w) * mm(S_img), qids), qrels)
     # early fusion: one concatenated vector per page = [sqrt(w)*text_vec ; sqrt(1-w)*image_vec]
@@ -118,4 +121,4 @@ plt.tight_layout()
 plt.savefig("results/multimodal_demo.png", dpi=130)
 print("\nSaved results/multimodal_demo.png and results/multimodal_metrics.csv")
 
-Upload multimodal.log, demo.log, the new results/multimodal_demo.png and results/multimodal_metrics.csv here. If it's easier, paste the terminal output as text.
+# Report multimodal.log, demo.log, the demo image, and the metrics CSV after running the pipeline.

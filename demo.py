@@ -9,6 +9,7 @@ print(f"Indexed {idx.N} pages, vocabulary {len(idx.inv)} terms, avg length {idx.
 
 
 def show(d, n=160):
+    """Format one page result with its identifier and a short text preview."""
     return f"{corpus[d]['pid']}  |  " + re.sub(r"\s+", " ", corpus[d]["text"])[:n]
 
 
