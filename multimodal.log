@@ -1,0 +1,57 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 17763.02it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 10554.44it/s]
+layout types in dataset: {'text': 36138, 'title': 13232, 'table': 7047, 'image': 732} | pages with a figure-like region: 145 / 1503
+
+=== Phase 5: modality comparison on dataset queries ===
+                                                                   P@1   P@10   R@10    MAP    MRR  nDCG@10
+Text only (bge, MaxP)                                            0.229  0.055  0.551  0.338  0.338    0.381
+Image only (CLIP)                                                0.001  0.001  0.007  0.003  0.003    0.003
+Early fusion baseline: text only, page-mean vector (w_text=1.0)  0.163  0.043  0.426  0.249  0.249    0.281
+Late fusion minmax (w_text=0.5)                                  0.133  0.039  0.389  0.219  0.219    0.250
+Early fusion concat (w_text=0.5)                                 0.154  0.041  0.412  0.241  0.241    0.272
+Late fusion minmax (w_text=0.7)                                  0.208  0.052  0.524  0.313  0.313    0.355
+Early fusion concat (w_text=0.7)                                 0.169  0.043  0.428  0.254  0.254    0.286
+Late fusion minmax (w_text=0.8)                                  0.221  0.055  0.551  0.332  0.332    0.376
+Early fusion concat (w_text=0.8)                                 0.165  0.043  0.427  0.253  0.253    0.284
+Late fusion minmax (w_text=0.9)                                  0.230  0.056  0.555  0.340  0.340    0.383
+Early fusion concat (w_text=0.9)                                 0.164  0.043  0.429  0.251  0.251    0.284
+
+DEMO QUERY: Find documents showing year-over-year net income trends with supporting financial chart evidence.
+
+-- BM25 (text)
+   intel-corporation_2019__114  chart_region=0  | |NOTE 20: | COMMITMENTS AND CONTINGENCIES COMMITMENTS Commitments for construction or purchase of property, pl
+   carpenter-technology-corp_2019__67  chart_region=0  | CARPENTER TECHNOLOGY CORPORATION NOTES TO CONSOLIDATED FINANCIAL STATEMENTS Weighted-average assumptions used 
+   Intu-Properties_2019__82  chart_region=1  | oan Strategic report Governance Financial statements Other information Remuneration arrangements throughout th
+   spirax-sarco-engineering-plc_2019__143  chart_region=0  | Financial Statements . ' Independent Auditor’s Report continued 5.3. Goodwill impairment review for the Chroma
+   oracle-corporation_2019__38  chart_region=0  | Table of Contents Index to Financial Statements Cloud license and on-premise license revenues include revenu e
+
+-- Dense text
+   carpenter-technology-corp_2019__20  chart_region=0  | Business Trends Selected financial results for the past three fiscal years are summarized below: Years Ended J
+   carpenter-technology-corp_2019__18  chart_region=0  | Item 6. Selected Financial Data Five-Year Financial Summary in millions, except per share data (Fiscal years e
+   oracle-corporation_2019__44  chart_region=0  | Table of Contents Index to Financial Statements We caution readers that, while pre- and post-acquisition compa
+   chefs-wharehouse_2019__67  chart_region=0  | Deferred tax assets and liabilities at December 27, 2019 and December 28, 2018 consist of the following: Decem
+   oracle-corporation_2019__36  chart_region=0  | Table of Contents Index to Financial Statements Item 6.Selecte d Financial Data The following table sets forth
+
+-- CLIP image
+   tencent_2019__191  chart_region=0  | Notes to the Consolidated Financial Statements For the year ended 31 December 2019 5 SEGMENT INFORMATION AND R
+   spirax-sarco-engineering-plc_2019__30  chart_region=1  | Revenue and adjusted operating profit margin £m / % Dividends and adjusted earnings per share p 5 30 1,250 300
+   tencent_2019__223  chart_region=1  | Notes to the Consolidated Financial Statements For the year ended 31 December 2019 24 FINANCIAL ASSETS AT FAIR
+   tencent_2019__197  chart_region=0  | Notes to the Consolidated Financial Statements For the year ended 31 December 2019 8 EXPENSES BY NATURE 2019 2
+   singapore-telecommunications-ltd_2019__179  chart_region=0  | SS Notes to the Financial Statements For the financial year ended 31 March 2019 5.3.4 HOOQ’s share options - e
+
+-- Late fusion
+   carpenter-technology-corp_2019__20  chart_region=0  | Business Trends Selected financial results for the past three fiscal years are summarized below: Years Ended J
+   carpenter-technology-corp_2019__18  chart_region=0  | Item 6. Selected Financial Data Five-Year Financial Summary in millions, except per share data (Fiscal years e
+   oracle-corporation_2019__36  chart_region=0  | Table of Contents Index to Financial Statements Item 6.Selecte d Financial Data The following table sets forth
+   chefs-wharehouse_2019__67  chart_region=0  | Deferred tax assets and liabilities at December 27, 2019 and December 28, 2018 consist of the following: Decem
+   facebook_2019__42  chart_region=0  | Table of Contents Item 6. Selected Financial Data You should read the following selected consolidated financia
+
+-- Late fusion + chart boost (top-20 only)
+   carpenter-technology-corp_2019__20  chart_region=0  | Business Trends Selected financial results for the past three fiscal years are summarized below: Years Ended J
+   carpenter-technology-corp_2019__18  chart_region=0  | Item 6. Selected Financial Data Five-Year Financial Summary in millions, except per share data (Fiscal years e
+   oracle-corporation_2019__35  chart_region=1  | Table of Contents Index to Financial Statements Stock Performance Graph and Cumulative Total Return The graph 
+   oracle-corporation_2019__36  chart_region=0  | Table of Contents Index to Financial Statements Item 6.Selecte d Financial Data The following table sets forth
+   chefs-wharehouse_2019__67  chart_region=0  | Deferred tax assets and liabilities at December 27, 2019 and December 28, 2018 consist of the following: Decem
+
+Saved results/multimodal_demo.png and results/multimodal_metrics.csv

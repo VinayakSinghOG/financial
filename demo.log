@@ -1,0 +1,55 @@
+Indexed 1503 pages, vocabulary 23784 terms, avg length 342 tokens
+
+==================================================================================================== 
+QUERY: quarterly revenue growth and operating margin guidance
+-- TF-IDF top 5
+   0.131  american-tower-corporation_2019__101  |  AMERICAN TOWER CORPORATION AND SUBSIDIARIES NOTES TO CONSOLIDATED FINANCIAL STATEMENTS (Tabular amounts in millions, unless otherwise disclosed) compensation ex
+   0.127  roper-technologies_2019__24  |  (2) Includes results from the acquisitions of Quote Software from January 2, 2018, PlanSwift Software from March 28, 2018, Smartbid from May 8, 2018, Foundry fr
+   0.126  lifeway-foods-inc_2019__69  |  The main difference between the guidance in ASU 2016-02 and prior GAAP is the recognition of right-of-use assets and lease liabilities by lessees for those leas
+   0.125  roper-technologies_2019__25  |  Gain on disposal of businesses, resulted in a pretax gain of $920.7 for the year ended December 31, 2019. The Company recog- nized $119.6 on the sale of the Ima
+   0.124  ricebran-technologies_2019__29  |  RiceBran Technologies Notes to Consolidated Financial Statements On December 18, 2019, the FASB issued Accounting Standards Update (ASU) No. 2019-12, Simplifyin
+-- BM25 top 5
+   12.708  oracle-corporation_2019__38  |  Table of Contents Index to Financial Statements Cloud license and on-premise license revenues include revenu es from the licensing of our software products incl
+   12.194  rogers-communications-inc_2019__47  |  MANAGEMENT'S DISCUSSION AND ANALYSIS. FOURTH QUARTER 2019 RESULTS Wireless Results commentary in “Fourth Quarter 2019 Results” compares Trends affecting both Wi
+   11.975  roper-technologies_2019__25  |  Gain on disposal of businesses, resulted in a pretax gain of $920.7 for the year ended December 31, 2019. The Company recog- nized $119.6 on the sale of the Ima
+   11.661  altium-limited_2019__4  |  Altium Limited Directors’ Report — Review of operations Overview Altium achieved double digit revenue growth and expanded its business model. The Group further 
+   11.658  oracle-corporation_2019__46  |  Table of Contents Index to Financial Statements Total Revenues and Operating Expenses Year Ended May 31, Percent Change (Dollars in millions) 2019 Actual Consta
+==================================================================================================== 
+QUERY: indemnification obligations and breach of contract remedies
+-- TF-IDF top 5
+   0.219  rogers-communications-inc_2019__144  |  Fa When necessary, adjustments are made to conform the accounting Outstanding balances at year-end are unsecured, interest-free, and 2 policies of the subsidiar
+   0.161  jack-in-the-box-inc_2019__41  |  These control deficiencies did not result in any misstatements to our annual consolidated financial statements as of and for the year ended September 29, 2019. 
+   0.159  methode-electronics-inc_2019__67  |  METHODE ELECTRONICS, INC. AND SUBSIDIARIES NOTES TO CONSOLIDATED FINANCIAL STATEMENTS The following table sets forth the computation of basic and diluted income
+   0.156  carpenter-technology-corp_2019__70  |  CARPENTER TECHNOLOGY CORPORATION NOTES TO CONSOLIDATED FINANCIAL STATEMENTS Estimated Future Benefit Payments The following benefit payments, which reflect expe
+   0.145  methode-electronics-inc_2019__68  |  METHODE ELECTRONICS, INC. AND SUBSIDIARIES NOTES TO CONSOLIDATED FINANCIAL STATEMENTS Pending Litigation The Company, from time to time, is subject to various l
+-- BM25 top 5
+   17.200  rogers-communications-inc_2019__144  |  Fa When necessary, adjustments are made to conform the accounting Outstanding balances at year-end are unsecured, interest-free, and 2 policies of the subsidiar
+   15.293  methode-electronics-inc_2019__68  |  METHODE ELECTRONICS, INC. AND SUBSIDIARIES NOTES TO CONSOLIDATED FINANCIAL STATEMENTS Pending Litigation The Company, from time to time, is subject to various l
+   11.789  oracle-corporation_2019__29  |  Table of Contents Index to Financial Statements Third parties have claimed, and in the future may claim, infringement or misuse of intellectual property righ ts
+   11.553  ricebran-technologies_2019__47  |  RiceBran Technologies Notes to Consolidated Financial Statements Below are reconciliations of the numerators and denominators in the EPS computations, and infor
+   11.198  coherent-inc_2019__199  |  COHERENT, INC. AND SUBSIDIARIES NOTES TO CONSOLIDATED FINANCIAL STATEMENTS (Continued) 11. COMMITMENTS AND CONTINGENCIES Indemnifications In the normal course o
+==================================================================================================== 
+QUERY: net income decreased compared to prior year due to higher operating expenses
+-- TF-IDF top 5
+   0.244  methode-electronics-inc_2019__25  |  Table of Contents Selling and Administrative Expenses. Selling and administrative expenses increased $10.5 million, or 10.0%, to $115.7 million (12.7% of sales)
+   0.243  methode-electronics-inc_2019__28  |  Table of Contents Cash flow is summarized below: Fiscal Year Ended April 27, April 28, April 29, (Dollars in Millions) 2019 2018 2017 Operating activities: Net 
+   0.202  methode-electronics-inc_2019__26  |  Table of Contents and increased customer funded tooling and design fees. Net sales in Asia decreased $12.9 million, or 11.6%, to $98.0 million in fiscal 2018, c
+   0.191  roper-technologies_2019__24  |  (2) Includes results from the acquisitions of Quote Software from January 2, 2018, PlanSwift Software from March 28, 2018, Smartbid from May 8, 2018, Foundry fr
+   0.190  coherent-inc_2019__136  |  volumes over multiple products and higher other costs (3.3%) including higher inventory provisions for excess and obsolete inventory and higher shipping and dut
+-- BM25 top 5
+   20.078  methode-electronics-inc_2019__25  |  Table of Contents Selling and Administrative Expenses. Selling and administrative expenses increased $10.5 million, or 10.0%, to $115.7 million (12.7% of sales)
+   18.727  methode-electronics-inc_2019__28  |  Table of Contents Cash flow is summarized below: Fiscal Year Ended April 27, April 28, April 29, (Dollars in Millions) 2019 2018 2017 Operating activities: Net 
+   18.393  methode-electronics-inc_2019__26  |  Table of Contents and increased customer funded tooling and design fees. Net sales in Asia decreased $12.9 million, or 11.6%, to $98.0 million in fiscal 2018, c
+   18.314  methode-electronics-inc_2019__21  |  Table of Contents Operating Segments Automotive Segment Results Below is a table summarizing results for the fiscal years ended: April 27, April 28, (Dollars in
+   17.950  nokia-corporation_2019__49  |  . : Results of operations continued 2019 2018 —Year-on-year. ~~ Other operating income and expenses in 2019 was a net expense For the year ended December 31 EUR
+====================================================================================================
+BOOLEAN  'revenue AND growth AND (margin OR guidance)': 40 matching pages ['Auto-Trader_2019__21', 'Auto-Trader_2019__24', 'Auto-Trader_2019__27']
+BOOLEAN  'indemnification AND (breach OR remedies)': 3 matching pages ['methode-electronics-inc_2019__68', 'oracle-corporation_2019__29', 'rogers-communications-inc_2019__144']
+BOOLEAN  'revenue AND margin AND NOT guidance': 93 matching pages ['Auto-Trader_2019__102', 'Auto-Trader_2019__21', 'Auto-Trader_2019__24']
+====================================================================================================
+PHRASE 'consolidated statements of cash flows': 67 pages
+   x3  american-tower-corporation_2019__54  |  consolidated financial statements included in this Annual Report), we entered into an agreement with
+   x3  coherent-inc_2019__167  |  COHERENT, INC. AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF CASH FLOWS (Continued) (In thousands) Yea
+   x2  Auto-Trader_2019__93  |  ° ° ° Notes to the consolidated financial statements continued 2. Significant accounting policies co
+   x2  Intu-Properties_2019__117  |  S+a> Notes to the financial statements continued 1 Accounting convention and basis of preparation As
+   x2  Monolithic-Power-Systems-Inc_2019__59  |  Table of Contents Restricted Cash The following table provides a reconciliation of cash, cash equiva
