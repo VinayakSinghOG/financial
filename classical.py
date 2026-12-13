@@ -7,6 +7,7 @@ from common import preprocess, stem, STOP
 
 class Index:
     def __init__(self, texts, k1=1.5, b=0.75):
+        # Build both a positional index and a simpler term-frequency index.
         self.N, self.k1, self.b = len(texts), k1, b
         pos = defaultdict(dict)                      # term -> {doc: [positions]}  (positional index)
         self.dl = np.zeros(self.N)

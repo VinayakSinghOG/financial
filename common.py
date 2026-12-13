@@ -1,4 +1,8 @@
-"""Shared utilities: preprocessing, data loading, evaluation metrics."""
+"""Shared helpers used across all retrieval phases.
+
+This module normalizes text, loads the prepared corpus and queries, and computes
+the ranking metrics used by the experiments.
+"""
 import json, math, re
 from functools import lru_cache
 import pandas as pd
@@ -19,6 +23,7 @@ _TOKEN = re.compile(r"[a-z0-9]+")
 
 @lru_cache(maxsize=None)
 def stem(w):
+    """Stem a word and cache the result because stemming is repeated for many terms."""
     return _stemmer.stem(w)
 
 
@@ -39,6 +44,7 @@ def preprocess(text, keep_positions=False):
 
 
 def load_all(data="data"):
+    """Load the document corpus and query relevance labels from prepared JSON files."""
     corpus = [json.loads(l) for l in open(f"{data}/corpus.jsonl")]
     corpus.sort(key=lambda d: d["pid"])          # deterministic order
     queries = json.load(open(f"{data}/queries.json"))

@@ -1,5 +1,8 @@
-# inspect_parquet.py
+"""Inspect Parquet file schemas, row counts, and one sample record."""
+
 import pyarrow.parquet as pq, glob, os
+
+# Directory containing the MMDocIR training data.
 ROOT = "/Users/xtractcode/Downloads/MMDocIR_Train_Dataset"
 
 for f in sorted(glob.glob(ROOT + "/parquet/*.parquet")):

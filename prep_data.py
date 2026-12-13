@@ -27,6 +27,7 @@ SEED = 42
 
 
 def make_pid(doc, page):
+    """Create the stable page identifier used throughout the corpus and queries."""
     return f"{doc}__{page}"
 
 
@@ -47,6 +48,7 @@ def choose_docs():
 
 
 def save_images(chosen):
+    """Extract selected pages from Parquet as JPEG images for OCR and later image search."""
     os.makedirs(PAGES_DIR, exist_ok=True)
     pf = pq.ParquetFile(PARQUET)
     saved = 0
@@ -74,6 +76,7 @@ def _ocr(path):
 
 
 def run_ocr():
+    """OCR unsaved pages in parallel, appending one corpus record per page."""
     corpus_path = f"{OUT}/corpus.jsonl"
     done = set()
     if os.path.exists(corpus_path):

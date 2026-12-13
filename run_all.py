@@ -11,6 +11,7 @@ from classical import Index
 from dense import DenseIndex, ColbertStyle
 
 ap = argparse.ArgumentParser()
+# Limit reranking for faster local experiments; ColBERT can use a smaller query subset too.
 ap.add_argument("--n_rerank", type=int, default=200)
 ap.add_argument("--n_colbert", type=int, default=100)
 ap.add_argument("--skip_rerank", action="store_true")
@@ -35,10 +36,12 @@ S = {"TF-IDF": np.array([idx.tfidf(q) for q in qtexts]),
      "BM25": np.array([idx.bm25(q) for q in qtexts]),
      "Dense (cosine)": dense.score_matrix(qtexts, "cosine"),
      "Dense (dot)": dense.score_matrix(qtexts, "dot")}
+# Convert each score matrix into a pid-ranked list for metric evaluation.
 runs = {name: {qid: to_pids(topk(S[name][i], 100)) for i, qid in enumerate(qids)} for name in S}
 
 
 def rrf(*rank_lists, k=60):
+    """Combine rankings using reciprocal-rank fusion: higher ranks receive larger scores."""
     sc = {}
     for rl in rank_lists:
         for r, p in enumerate(rl):

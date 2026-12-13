@@ -1,4 +1,4 @@
-"""Phase 1 demo: the example queries from the assignment (Boolean, TF-IDF, BM25, phrase)."""
+"""Phase 1 demo: the example queries for Boolean, TF-IDF, BM25, and phrase search."""
 import re
 from common import load_all
 from classical import Index

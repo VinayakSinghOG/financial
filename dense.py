@@ -29,6 +29,7 @@ def _norm(x):
 
 class DenseIndex:
     def __init__(self, corpus):
+        # Split pages once, record chunk ownership, and cache embeddings for repeat runs.
         self.model = SentenceTransformer(MODEL)
         self.model.max_seq_length = 256
         chunks, owner = [], []
@@ -49,6 +50,7 @@ class DenseIndex:
         self.page_vecs = _norm(np.add.reduceat(self.En, self.starts, axis=0))   # mean-pooled page vector
 
     def encode_queries(self, qs):
+        """Encode queries with a retrieval instruction prefix required by the BGE model."""
         return self.model.encode([QPREF + q for q in qs], batch_size=64, normalize_embeddings=False)
 
     def score_matrix(self, qs, sim="cosine"):
@@ -63,6 +65,7 @@ class ColbertStyle:
     NOTE: uses frozen bge token embeddings (not a trained ColBERT checkpoint) -> 'ColBERT-style'."""
 
     def __init__(self, dense, pid2text):
+        # Cache document token embeddings because the same candidates are reused across queries.
         self.m, self.text, self.cache = dense.model, pid2text, {}
 
     @torch.no_grad()
